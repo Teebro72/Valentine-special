@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Mahiya ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body,html{height:100%;overflow:hidden;background:black;}
+
+.screen{
+    position:absolute;width:100%;height:100%;
+    display:flex;flex-direction:column;
+    justify-content:center;align-items:center;
+    text-align:center;background-size:cover;
+    background-position:center;
+    transition:opacity 1.2s ease, transform 1.2s ease;
+}
+.hidden{opacity:0;pointer-events:none;transform:scale(1.05);}
+.visible{opacity:1;transform:scale(1);}
+
+#screen0{background-image:url('4.jpg');}
+#screen6{background-image:url('6.jpg');}
+#screen1{background-image:url('1.jpg');}
+#screen2{background:black;}
+#screen3{background-image:url('3.png');color:white;padding:40px;}
+#screen4{background-image:url('5G.png');color:white;padding:40px;}
+#screen5{background:black;color:white;}
+
+h1{color:white;font-size:48px;text-shadow:3px 3px 12px black;margin-bottom:40px;}
+
+#screen0Text{
+    font-size:28px;font-weight:700;margin-bottom:70px;
+    color:white;text-shadow:2px 2px 8px black;
+}
+
+.textBlock{
+    max-width:900px;line-height:1.9;font-size:22px;
+    color:white;text-shadow:2px 2px 8px black;
+    min-height:260px;
+}
+
+.btn{padding:16px 45px;font-size:22px;border:none;border-radius:10px;cursor:pointer;color:white;transition:.2s;}
+.btn:hover{transform:scale(1.1);}
+#startBtn{background:#ff3366;font-size:32px;padding:25px 60px;}
+
+.btn-container{position:relative;width:100%;height:150px;}
+#yesBtn{background:green;position:absolute;left:40%;transform:translateX(-50%);}
+#noBtn{background:red;position:absolute;left:60%;transform:translateX(-50%);}
+
+#popup{position:absolute;display:none;flex-direction:column;align-items:center;z-index:10;}
+#popup img{width:520px;max-width:90%;border-radius:14px;box-shadow:0 0 35px black;}
+#count{font-size:50px;color:white;margin-top:10px;}
+
+.nextBtn,#endBtn{
+    position:absolute;bottom:20px;right:20px;
+    padding:15px 30px;background:#ff3366;
+    border:none;border-radius:10px;color:white;font-size:18px;cursor:pointer;
+}
+
+video{width:100%;height:100%;object-fit:cover;}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="2.mp3" loop></audio>
+<audio id="finalMusic" src="1.mp3" loop></audio>
+
+<!-- SCREEN 0 -->
+<div id="screen0" class="screen visible">
+    <div id="screen0Text">I’ve been holding this just for you.</div>
+    <button id="startBtn" class="btn">Start</button>
+</div>
+
+<!-- SCREEN 6 INTRO -->
+<div id="screen6" class="screen hidden">
+    <div id="type6" class="textBlock"></div>
+    <button class="nextBtn" onclick="fadeTo('screen1')">Next</button>
+</div>
+
+<!-- SCREEN 1 QUESTION -->
+<div id="screen1" class="screen hidden">
+    <h1>Will You Be My Valentine?</h1>
+    <div class="btn-container">
+        <button id="yesBtn" class="btn">Yes</button>
+        <button id="noBtn" class="btn">No</button>
+    </div>
+    <div id="popup">
+        <img src="2.jpg">
+        <div id="count">5</div>
+    </div>
+</div>
+
+<!-- SCREEN 2 VIDEO -->
+<div id="screen2" class="screen hidden">
+    <video id="vid" src="FID.mp4" playsinline></video>
+</div>
+
+<!-- SCREEN 3 LETTER -->
+<div id="screen3" class="screen hidden">
+    <div id="type3" class="textBlock"></div>
+    <button class="nextBtn" onclick="fadeTo('screen4'); typeWriter(type4, text4);">Next</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div id="screen4" class="screen hidden">
+    <div id="type4" class="textBlock"></div>
+    <button id="endBtn">OK</button>
+</div>
+
+<!-- SCREEN 5 END -->
+<div id="screen5" class="screen hidden">
+    <h1>🖤💜 With you, I’m complete ❤️💙️</h1>
+</div>
+
+<script>
+let bgMusic=document.getElementById("bgMusic");
+let finalMusic=document.getElementById("finalMusic");
+let vid=document.getElementById("vid");
+
+function fadeTo(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.replace('visible','hidden'));
+    document.getElementById(id).classList.replace('hidden','visible');
+}
+
+document.getElementById("startBtn").onclick=()=>{
+    bgMusic.play();
+    fadeTo("screen6");
+    typeWriter(type6, text6);
+};
+
+const text6=`For a long time, I've held these words close, unsure how you'd feel, and a bit afraid of the unknown. Our conversations started with our shared love for movies, books, and music—those moments when we bonded over films like 'Andhadhun' and our mutual appreciation for creativity. And now, on this special day, I find the courage to ask what I've been longing to know, because I believe our hearts beat in harmony. So, the question I have for you is…`;
+
+const text3=`“Mahiya, I've been meaning to tell you this for a while now. You see I have never met such a wonderful person like you. The way you care, love, and understand me makes me feel like the luckiest man alive. Even on my worst days, one smile from you fixes everything. You don’t just make my days better — you make my whole life brighter just by being in it. And slowly but surely I have fallen in love with you in the most mysterious way and keep falling in love with you every single day. You have become my home, my peace. Your presence in my life is the kind of magic poets try to write about. I love you, Mahiya.”<br><br>— Teebro`;
+
+const text4=`"Mahiya, today feels like a dream I never want to wake from.
+Every moment with you — every laugh, every word, every shared silence —
+has woven a warmth into my heart that I never knew was possible.
+
+You are the melody in my favorite song,
+the light that makes even the simplest days shine,
+the kind of magic poets spend their lives chasing.
+
+On this day, my Valentine, I just want to hold onto the happiness you bring,
+to celebrate the love that grows quietly, beautifully, between us,
+and to tell you once again… how grateful I am for you,
+how happy I am that you are mine."`;
+
+function typeWriter(element, text){
+    element.innerHTML="";
+    let i=0;
+    function typing(){
+        if(i<text.length){
+            element.innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(typing,25);
+        }
+    }
+    typing();
+}
+
+let type6=document.getElementById("type6");
+let type3=document.getElementById("type3");
+let type4=document.getElementById("type4");
+
+document.getElementById("yesBtn").onclick=()=>{
+    bgMusic.pause();
+    fadeTo("screen2");
+    vid.currentTime=0;
+    vid.play();
+};
+
+vid.onended=()=>{
+    fadeTo("screen3");
+    finalMusic.play();
+    typeWriter(type3, text3);
+};
+
+document.getElementById("endBtn").onclick=()=>{
+    fadeTo("screen5");
+};
+
+let moves=0;
+let noBtn=document.getElementById("noBtn");
+noBtn.onmouseenter=noBtn.onclick=()=>{
+    moves++;
+    noBtn.style.left=Math.random()*80+"%";
+    noBtn.style.top=Math.random()*60+"%";
+    if(moves>=5){
+        document.getElementById("popup").style.display="flex";
+        setTimeout(()=>{document.getElementById("popup").style.display="none";},3000);
+    }
+};
+</script>
+</body>
+</html>
